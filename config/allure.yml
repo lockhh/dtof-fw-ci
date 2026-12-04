@@ -1,0 +1,53 @@
+# ============================================================================
+#  Allure 报告配置 —— 报告名、语言、公司图标、主题都只在这里改
+#  由 `python -m fwci.cli report` 读取并落实（见 fwci/allure_report.py）
+# ============================================================================
+report:
+  # 报告标题（侧边栏文字 + 浏览器标题）
+  name: "TM-SA100 固件质量门禁报告"
+
+  # 默认中文。可用 --lang en 临时覆盖，也可写 en / ru / fr / de / ja / ko / es ...
+  language: zh
+
+  # 公司图标：相对仓库根目录，支持 .svg / .png / .ico
+  # 换公司图标只要替换这个文件或改这一行，不用改代码
+  logo: assets/logo.svg
+  logo_size: 26px
+
+  # 侧边栏品牌文字（为空则用 name）
+  brand_text: "TM-SA100 · 固件质量门禁"
+
+  # 主色，覆盖 Allure 的强调色变量
+  accent: "#22D3EE"
+
+  # 生成目录
+  results_dir: build/allure-results
+  output_dir: build/allure-report
+  history_dir: build/allure-history
+
+  # 去掉 Allure 自带的 Google Analytics，内网/离线环境更干净
+  remove_analytics: true
+
+  # 报告里给「源码」链接用的前缀（可选，例如 git 服务地址）
+  source_url_prefix: ""
+
+  # 透传给 allure 的插件（一般留空；custom-logo-plugin 由本工具用 CSS 注入替代）
+  plugins: []
+
+# 失败分类（Allure 的 categories.json），按标签/消息自动归类，中文展示
+categories:
+  - name: "静态检查失败"
+    matchedStatuses: ["failed", "broken"]
+    messageRegex: ".*(静态|规则|FRAMEWORK).*"
+  - name: "契约不一致"
+    matchedStatuses: ["failed", "broken"]
+    messageRegex: ".*(契约|不一致|mismatch).*"
+  - name: "主机单元测试失败"
+    matchedStatuses: ["failed", "broken"]
+    messageRegex: ".*(host|单元测试).*"
+  - name: "环境问题"
+    matchedStatuses: ["broken"]
+    messageRegex: ".*(缺少|not found|gcc|allure).*"
+  - name: "已知缺陷（基线）"
+    matchedStatuses: ["skipped"]
+    messageRegex: ".*已知缺陷.*"

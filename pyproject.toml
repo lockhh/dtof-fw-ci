@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dtof-fw-ci"
+version = "0.1.0"
+description = "TM-SA100 / DTOF05 固件质量门禁：静态检查 + 主机单元测试 + 契约测试 + Allure 报告"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=7.4",
+    "allure-pytest>=2.13",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5", "mypy>=1.9"]
+
+[project.scripts]
+fwci = "fwci.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fwci*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

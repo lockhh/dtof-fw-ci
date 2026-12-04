@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-04T18:14:24+08:00",
+  "boot": {
+    "source": "D:\\workspace\\boot\\WorkforTianMuXinWang",
+    "commit": "2c46796497b02e2c6d7e09c45f608fadda46fa54",
+    "files": [
+      {
+        "path": "main.c",
+        "bytes": 4428,
+        "sha256": "eddb33f2128bc5837963836db21c00904695a465a12e2f7abc5f8d77a51097bc"
+      },
+      {
+        "path": "24CXX/bootloader.h",
+        "bytes": 1924,
+        "sha256": "520da91abe80cb15d326f49f11b9c5587d496d3b674e2241f7a455257a0ed9a2"
+      },
+      {
+        "path": "24CXX/bootloader.c",
+        "bytes": 5114,
+        "sha256": "d256ce372e42ae61d87f8fa583ee8c2fe168ddc5f67f1200bedbe9e9f3d129ca"
+      },
+      {
+        "path": "24CXX/cdb.h",
+        "bytes": 7905,
+        "sha256": "c9eafbbe36548d5104feec2ad7d56fa7eb6397253808f63a7239c1d7c91841ee"
+      },
+      {
+        "path": "24CXX/cdb_crc_32.c",
+        "bytes": 4222,
+        "sha256": "7fc6eb1f7e806e0f4ba8740950cf9aa41ad832916d6fd3cf92d9a002e58df923"
+      },
+      {
+        "path": "24CXX/cdb_data_handle.c",
+        "bytes": 30684,
+        "sha256": "b8392f041e1a6fc47235c13ebaa90d9c5654fb673b4c1971a22aaa31491ac48d"
+      },
+      {
+        "path": "24CXX/i2c.c",
+        "bytes": 20903,
+        "sha256": "8dd87d356a3ec29a964e1d22fbf7a1e80ea5cdf9bc3ecc465eafa39e49c2e0ac"
+      },
+      {
+        "path": "24CXX/timer.c",
+        "bytes": 5179,
+        "sha256": "eaf4539e3b20b732c30c3c22be67553ea087817c19a2d7a9b1866a241832a618"
+      },
+      {
+        "path": "LOG/life_cnt.c",
+        "bytes": 3223,
+        "sha256": "34cf88e896b55f0a1d1c0d285c25c6887b635d37f4a76493d7307c8bbab06824"
+      },
+      {
+        "path": "LOG/life_cnt.h",
+        "bytes": 2313,
+        "sha256": "e68a3fd55c2d638843ebdb459f0805374d7cf7c36e5bdd71bad732d6c5a40802"
+      }
+    ]
+  },
+  "app": {
+    "source": "D:\\workspace\\app\\WorkforTianMuXinWang",
+    "commit": "dfaab378a6835390dbfdcc8b2c699d2384360749",
+    "files": [
+      {
+        "path": "main.c",
+        "bytes": 5969,
+        "sha256": "b80d9426a6a3b402cca0867c1c016fd9a42a9cf55954f8b72d6387a9c6a69b77"
+      },
+      {
+        "path": "24CXX/bootloader.h",
+        "bytes": 3415,
+        "sha256": "b4cb7109276ea0b0a7ecc0cd538f6e725047d34434306d7edf172f944dd6a015"
+      },
+      {
+        "path": "24CXX/cdb.h",
+        "bytes": 12117,
+        "sha256": "989a76e05f14bd86e2b5e19c7e2270f8921693eb59bee6ad2f66ce45e1d69fbd"
+      },
+      {
+        "path": "24CXX/cdb_data_handle.c",
+        "bytes": 119661,
+        "sha256": "7e8f4c92760bccd97a25197d4e61daa8d9562b44c922ec9fb4ae0ee67cf00f4c"
+      },
+      {
+        "path": "24CXX/control.h",
+        "bytes": 26191,
+        "sha256": "804b1202b845944582a06603ea78c32e5a294c72f184574c71d2cb3a6d728f1d"
+      },
+      {
+        "path": "24CXX/control.c",
+        "bytes": 71210,
+        "sha256": "25efde012abf582a9d4497d3dbf87fc71a5f748cac91dd80683e6d5b219b2f64"
+      },
+      {
+        "path": "24CXX/i2c.c",
+        "bytes": 36820,
+        "sha256": "3493263f597028faa69a1cc3a2c5dbd77dafa183ac9a51515decf1caa598756d"
+      },
+      {
+        "path": "24CXX/i2c.h",
+        "bytes": 1451,
+        "sha256": "abf5998bd42ee7f2e7e974032565ba3270f571bc292db73b718f90e05f578f62"
+      },
+      {
+        "path": "24CXX/gpio_cfg.c",
+        "bytes": 7554,
+        "sha256": "f086e40abc374fd15ae5a35dce533d69f8805ded0faee28e5e92741a8a650e91"
+      },
+      {
+        "path": "24CXX/ntc.c",
+        "bytes": 4759,
+        "sha256": "4fd66dbe755ff210cc3d160e856766ac05fc41f390e2d54bda63e9d762e8f5ae"
+      },
+      {
+        "path": "LOG/log_base.c",
+        "bytes": 5307,
+        "sha256": "147df94c491b5730c2df936af45ef5e3f127952e308406a0f10cdc7e2934d2c7"
+      },
+      {
+        "path": "LOG/log_base.h",
+        "bytes": 1197,
+        "sha256": "a715d4d1ddee53153a158d5c228329344310e45bf8f9ce579bd744c148785339"
+      },
+      {
+        "path": "LOG/log_alarm.c",
+        "bytes": 6773,
+        "sha256": "8903a105916ae0d15a935a1a2cb965f3cb06163d991b67a340eead494bfa10b1"
+      },
+      {
+        "path": "LOG/log_alarm.h",
+        "bytes": 1303,
+        "sha256": "d6a928ac0d9a0bf92dcf58011f4a56abadd1ae9a389691a608e25c06ed4964e0"
+      },
+      {
+        "path": "LOG/log_alarm_inter.h",
+        "bytes": 1013,
+        "sha256": "897b5e8bc65d4d07744592e4090de3fe84c1824b73872cbe83cd148f6f24ef86"
+      },
+      {
+        "path": "LOG/log_perf.h",
+        "bytes": 605,
+        "sha256": "335c4ff770a49eb90cbc7248ca2011d9aeb7ae45f8c03fea7a3ed6a1493984c5"
+      },
+      {
+        "path": "LOG/log_perf_inter.h",
+        "bytes": 1292,
+        "sha256": "96d93bffe658350d027eca1eb13c2713cc0c85f98fd8be7fd6ae3021b10e2cd9"
+      },
+      {
+        "path": "LOG/log_op.h",
+        "bytes": 1859,
+        "sha256": "e772b8c42a7b732f52217c7ece96e086c02ccbd9d6250a295ec6b1500787c063"
+      },
+      {
+        "path": "LOG/log_op_inter.h",
+        "bytes": 985,
+        "sha256": "93b7c4c404c918b6b445136694b9ed8eb24ed6756581da3a9a41ad0fb2d4dce6"
+      },
+      {
+        "path": "LOG/log_dead.h",
+        "bytes": 827,
+        "sha256": "1b8760eba36e0e9a29a1a53f089b4961268eb08104d4301fe10ab1094ecdeb32"
+      },
+      {
+        "path": "LOG/log_dead.c",
+        "bytes": 4924,
+        "sha256": "7350884d808e7608389cf089c531edd37f318abe54bf80273b21761284a07a44"
+      },
+      {
+        "path": "LOG/log_dead_inter.h",
+        "bytes": 3409,
+        "sha256": "8c8b7e0d955e77d6077f677f68f30b1c65dcd6cbd73b6e893785435fc5a4db63"
+      },
+      {
+        "path": "LOG/life_cnt.c",
+        "bytes": 3223,
+        "sha256": "34cf88e896b55f0a1d1c0d285c25c6887b635d37f4a76493d7307c8bbab06824"
+      },
+      {
+        "path": "LOG/life_cnt.h",
+        "bytes": 2313,
+        "sha256": "e68a3fd55c2d638843ebdb459f0805374d7cf7c36e5bdd71bad732d6c5a40802"
+      },
+      {
+        "path": "ALARM/alarm_handle_sum.c",
+        "bytes": 21874,
+        "sha256": "0138a24c2bfd4fa30f99a66738b2dd9944b3c03bfec263144fea56b3b598ae82"
+      },
+      {
+        "path": "ALARM/alarm_handle_defs.h",
+        "bytes": 19695,
+        "sha256": "ef3da79b237195f62b7aec504ceee14d0db49c969147865b209430265efab2f9"
+      },
+      {
+        "path": "ALARM/mcu_power_alarm.c",
+        "bytes": 50019,
+        "sha256": "9cc69a3f8050d0b5416cee552a7a1e4b032d38b3330b370e7d644668c04049c0"
+      },
+      {
+        "path": "ADC/adc.c",
+        "bytes": 24415,
+        "sha256": "7cbd431f600b98adcf71be3bd4cdf89521b1f28caea96eee58d0c5954011cd96"
+      },
+      {
+        "path": "SG/upgrade/sg_fw_upgrade.h",
+        "bytes": 5194,
+        "sha256": "31aea300f413a2694c047e1f285e194e50d7fa3ea366390100e2ad18969565c5"
+      },
+      {
+        "path": "SG/config/sg_config.h",
+        "bytes": 15219,
+        "sha256": "1504a5608924619ad7b57dc452bcd061e7d8576918448700b426b08ef9490ed1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+name: 固件质量门禁
+
+# 触发：推送到主分支、PR、以及手动触发
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# 发布报告到 gh-pages 需要写权限；只读仓库可把 publish 那一步删掉
+permissions:
+  contents: write
+
+env:
+  PYTHON_VERSION: "3.11"
+  ALLURE_VERSION: "2.34.1"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 第一道关：静态检查。不通过就不进入测试，省掉编译与跑用例的时间。
+  # ---------------------------------------------------------------------------
+  static:
+    name: 静态检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 静态规则检查
+        run: python -m fwci.cli static
+
+      - name: 上传静态检查结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-static
+          path: build/gate-static.json
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------------
+  # 第二道关：测试用例 + Allure 报告。必须先过 static。
+  # ---------------------------------------------------------------------------
+  gate:
+    name: 测试用例与报告
+    needs: static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 主机单元测试需要 gcc；ubuntu runner 自带
+      - name: 确认 gcc
+        run: gcc --version | head -1
+
+      - name: 安装 Allure CLI
+        run: |
+          curl -sSL -o /tmp/allure.zip \
+            "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.zip"
+          unzip -q /tmp/allure.zip -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/allure-${ALLURE_VERSION}/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/allure-${ALLURE_VERSION}/bin/allure" --version
+
+      # 报告的趋势图依赖上一次的 history，用缓存串起来
+      - name: 恢复报告历史
+        uses: actions/cache@v4
+        with:
+          path: build/allure-history
+          key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            allure-history-${{ github.ref_name }}-
+            allure-history-
+
+      - name: 执行门禁（测试 + 生成中文报告）
+        run: python -m fwci.cli gate
+
+      - name: 上传 Allure 报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: build/allure-report
+          if-no-files-found: ignore
+
+      - name: 上传机器可读的门禁结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-summary
+          path: build/gate-static.json
+          if-no-files-found: ignore
+
+      # 主分支上把报告发到 GitHub Pages：https://<owner>.github.io/<repo>/reports/<run>/
+      - name: 发布报告到 GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: build/allure-report
+          destination_dir: reports/${{ github.run_number }}
+          keep_files: true
+
+  # ---------------------------------------------------------------------------
+  # 顺带验证 Windows 下的静态/契约部分（主机单元测试在没有 gcc 时自动跳过）
+  # ---------------------------------------------------------------------------
+  windows:
+    name: Windows 兼容性
+    needs: static
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 静态 + 契约测试（跳过需要 gcc 的主机用例）
+        run: python -m pytest -m "not host" -q

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 门禁产物
+build/
+host/build/
+.allure/
+
+# 编译中间物
+*.exe
+*.obj
+*.o
+
+# 固件快照默认入库：CI 拿不到私有仓库，快照就是被测对象
+# fixtures/snapshot/
+pytest-cache-files-*
+

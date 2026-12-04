@@ -1,0 +1,144 @@
+# ============================================================================
+#  门禁配置 —— 这个文件是「判定标准」的唯一来源，改判定不改代码
+#  修改后无需重启，pytest 每次运行都会重新读取
+# ============================================================================
+version: 1
+
+# ---------------------------------------------------------------------------
+# 固件源码位置
+#   null 表示自动解析，优先级：
+#     1. 环境变量 FW_BOOT_DIR / FW_APP_DIR
+#     2. fixtures/snapshot/{boot,app}（仓库内快照，CI 与离线环境用）
+#   本地想直接测真实仓库时，设置环境变量即可，例如：
+#     $env:FW_BOOT_DIR="D:\workspace\boot\WorkforTianMuXinWang"
+#     $env:FW_APP_DIR="D:\workspace\app\WorkforTianMuXinWang"
+# ---------------------------------------------------------------------------
+firmware:
+  boot_dir: null
+  app_dir: null
+
+# ---------------------------------------------------------------------------
+# 静态检查
+# ---------------------------------------------------------------------------
+static:
+  # 允许的阻断级问题数（error）。0 = 一个都不许有
+  max_errors: 0
+  # 允许的告警数（warning）。用于防止告警无限增长，不是质量目标
+  max_warnings: 400
+  include:
+    - "**/*.c"
+    - "**/*.h"
+  exclude:
+    - "**/Startup/**"
+    - "**/24CXX/24cxx.c"
+    - "**/24CXX/myiic.c"
+    - "**/LOG/log_perf_test.c"
+  # 需要跳过的规则 id（留空表示全部启用）
+  disabled_rules: []
+
+# ---------------------------------------------------------------------------
+# cppcheck（可选外部分析器；未安装时自动跳过，不算失败）
+# ---------------------------------------------------------------------------
+cppcheck:
+  enabled: auto          # auto | on | off
+  args:
+    - "--enable=warning,performance,portability"
+    - "--inline-suppr"
+    - "--suppress=missingIncludeSystem"
+    - "--suppress=unusedFunction"
+  # 哪些 severity 视为阻断
+  blocking_severities:
+    - error
+  # 允许的 cppcheck 发现数（按 blocking severity 统计）
+  max_findings: 0
+
+# ---------------------------------------------------------------------------
+# 主机单元测试（PC 上编译真实 C 源码）
+# ---------------------------------------------------------------------------
+host:
+  gcc: null              # null = 自动探测（PATH → 项目内置路径 → 常见 MinGW 路径）
+  timeout_s: 120
+  min_pass_rate: 1.0
+
+# ---------------------------------------------------------------------------
+# 契约测试（Boot ↔ App 共享常量/协议）
+# ---------------------------------------------------------------------------
+contract:
+  max_violations: 0
+  # 已经存在、暂时不修但必须被记录下来的契约问题。
+  # 每条都要被测试「证明仍然存在」；哪天修好了，测试会失败并提示删除本条。
+  known_issues:
+    - id: BUG-APP-DEAD-LOG-CAP-01
+      check: eeprom-region-capacity
+      match: "dead"
+      title: 死机日志区容量不是单条长度的整数倍
+      note: 0xF040~0xFFBF 共 0x0F80=3968 字节，单条 256 字节，15 条占 3840，剩 128 字节永远写不满一条。
+      impact: 环形写指针按 256 对齐时最后半条被跳过，写满回卷的时机比配置预期早/晚，日志条数统计不准。
+
+# ---------------------------------------------------------------------------
+# 已知缺陷基线
+#   这些缺陷目前无法在本仓修复（或修复属于固件改动），先用 xfail 钉住：
+#     - CI 保持绿色，缺陷不会重复遮挡新问题
+#     - 一旦有人修好，strict xfail 会变成 XPASS → 构建失败 → 提醒删条目
+#   格式：id / 规则 / 位置 / 说明 / 影响
+# ---------------------------------------------------------------------------
+defects:
+  - id: BUG-APP-I2C-ER-01
+    rule: interrupt-safety
+    file: app/24CXX/i2c.c
+    line: 796
+    title: I2C 错误中断里永久关闭从机中断
+    note: I2C1_ER_IRQHandler 末尾 disable 了 ADDM/RBNE/STPDET/ERR，一次总线错误后 MCU 不再应答，只能断电。
+    impact: 现场表现为「I2C 无响应，掉电可恢复」，是最高优先级缺陷。
+
+  - id: BUG-APP-PMIC-BITFIELD-01
+    rule: bitfield-truncation
+    file: app/ALARM/alarm_handle_sum.c
+    match: "pmic_alarm_register"
+    title: 1 位位域被赋多比特掩码值
+    note: pmic_err_info_t 各位域宽度为 1 bit，却赋 reg & 0x02/0x04/0x08/0x4000/0x8000，高位全部截断为 0。
+    impact: 只有 BUCK1 能报；OTEMP/BUCK2-4 告警永远不触发。
+
+  - id: BUG-APP-SHADOW-OTP-01
+    rule: variable-shadowing
+    file: app/24CXX/control.c
+    match: "otp_head"
+    title: 局部数组遮蔽同名全局结构体
+    note: otp_head_init() 里 uint8_t otp_head[24] 与全局 struct _OTP_HEAD otp_head 同名，写入的 CRC 落在局部变量上。
+    impact: OTP 上报恒为初值，CRC 计算无意义。
+
+  - id: BUG-BOOT-WDT-01
+    rule: watchdog-not-armed
+    file: boot/24CXX/i2c.c
+    match: "fwdgt_init"
+    title: Boot 定义了看门狗初始化却没人调用
+    note: i2c.c 里定义了 fwdgt_init()，main.c 里的调用被注释，喂狗语句也被注释。
+    impact: 死循环无人复位，读代码的人却以为有狗。
+
+  - id: BUG-APP-WDT-01
+    rule: watchdog-not-armed
+    file: app/main.c
+    title: App 喂狗但看门狗从未启动
+    note: 同上，App 主循环每圈 fwdgt_counter_reload()，全工程无 fwdgt_init() 调用。
+    impact: 与 Boot 相同的「假狗」问题，且 App 卡死概率更高。
+
+  - id: BUG-BOOT-OTA-FLAG-01
+    rule: ota-flag-never-set
+    file: boot/24CXX/cdb_data_handle.c
+    match: "OTA_OK"
+    title: 升级完成不置 OTA_OK
+    note: st.ota_ok=OTA_OK 被注释（注释写着「mdc 会发送复位指令」），Boot 到点不会自动跳转。
+    impact: 升级依赖上位机额外发 0x0011；上位机不发就停在 Boot。
+
+  - id: BUG-APP-CRC-GUARD-01
+    rule: unchecked-length
+    file: app/24CXX/cdb_data_handle.c
+    match: "chk_length"
+    title: 长度不足时未 return，随即负下标
+    note: crc_verify_in_cdb_machine() 里 chk_length<4 只置错误态，随后 data[chk_length-4] 越界读。
+    impact: 畸形 CDB 包导致越界读，可能 HardFault。
+
+# ---------------------------------------------------------------------------
+# 豁免清单：确认为误报的（规则, 文件, 行）组合，按需追加
+# ---------------------------------------------------------------------------
+waivers: []
