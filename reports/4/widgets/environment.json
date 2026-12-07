@@ -1,0 +1,1 @@
+[{"values":["快照：boot=/home/runner/work/dtof-fw-ci/dtof-fw-ci/fixtures/snapshot/boot app=/home/runner/work/dtof-fw-ci/dtof-fw-ci/fixtures/snapshot/app"],"name":"固件来源"},{"values":["error<=0 / warning<=400"],"name":"静态检查阈值"},{"values":["0"],"name":"契约问题上限"},{"values":["1.0"],"name":"主机测试通过率下限"},{"values":["7 条静态 + 1 条契约"],"name":"已知缺陷基线"},{"values":["3.11.18"],"name":"Python"}]
