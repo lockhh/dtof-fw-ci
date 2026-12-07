@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import allure
 import pytest
 import yaml
 
@@ -50,6 +51,7 @@ def fake_report(path: Path, total: int = 90, passed: int = 83, skipped: int = 7)
 
 
 @pytest.mark.slow
+@allure.title("站点生成：首页、趋势页与归档报告")
 def test_build_pages_creates_index_trend_and_report(workdir: Path) -> None:
     pages = workdir / "pages"
     write_run(pages, 1, gate="failure",
@@ -87,6 +89,7 @@ def test_build_pages_creates_index_trend_and_report(workdir: Path) -> None:
     assert (out / "reports" / "3" / "ci-status.json").is_file()
 
 
+@allure.title("站点生成：报告缺失时仍出站")
 def test_build_pages_survives_missing_report(workdir: Path) -> None:
     """静态检查就把门禁拦下时没有报告，站点仍要生成（只是没有报告可点）。"""
     status = workdir / "status.json"
@@ -101,6 +104,7 @@ def test_build_pages_survives_missing_report(workdir: Path) -> None:
     assert "静态未通过" in (out / "index.html").read_text(encoding="utf-8")
 
 
+@allure.title("门禁结果汇总：静态计数与用例通过率")
 def test_ci_status_collects_static_and_tests(workdir: Path) -> None:
     report = fake_report(workdir / "report")
     static = workdir / "gate-static.json"
@@ -120,6 +124,7 @@ def test_ci_status_collects_static_and_tests(workdir: Path) -> None:
     assert data["tests"]["pass_rate"] == round(83 / 90, 4)
 
 
+@allure.title("缺陷单演练：不建单也能预览")
 def test_open_baseline_issues_dry_run(workdir: Path) -> None:
     preview = workdir / "defect-issues.md"
     result = run("open_baseline_issues.py", "--repo", "owner/repo", "--preview", str(preview))
@@ -133,6 +138,7 @@ def test_open_baseline_issues_dry_run(workdir: Path) -> None:
     assert "验收标准" in text
 
 
+@allure.title("Issue 模板与 CI 工作流 YAML 合法")
 def test_github_templates_are_valid_yaml() -> None:
     for name in ("defect.yml", "config.yml"):
         data = yaml.safe_load((ROOT / ".github" / "ISSUE_TEMPLATE" / name).read_text(encoding="utf-8"))
