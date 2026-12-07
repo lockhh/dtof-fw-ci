@@ -1,5 +1,11 @@
 # TM-SA100 固件质量门禁（dtof_fw_ci）
 
+[![CI](https://github.com/lockhh/dtof-fw-ci/actions/workflows/ci.yml/badge.svg)](https://github.com/lockhh/dtof-fw-ci/actions/workflows/ci.yml)
+[![报告](https://img.shields.io/badge/Allure-最新中文报告-22d3ee)](https://lockhh.github.io/dtof-fw-ci/)
+
+仓库：[github.com/lockhh/dtof-fw-ci](https://github.com/lockhh/dtof-fw-ci) ·
+在线报告：[lockhh.github.io/dtof-fw-ci](https://lockhh.github.io/dtof-fw-ci/)（根地址永远跳最近一次构建）
+
 从 TM-SA100 定位模组的 **Boot** 与 **App** 两个 GD32A503 工程里，把「不需要上板、不需要台架」就能验证的
 部分抽出来，做成一条可重复执行的门禁流水线：
 
