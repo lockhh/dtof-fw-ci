@@ -81,11 +81,12 @@ ALSO = {
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """按 LF 归一再算摘要。
+
+    Windows 上 core.autocrlf 会把 LF 检出成 CRLF，若直接对字节取摘要，
+    同一份源码在不同平台会得到不同的值，快照校验就会假失败。
+    """
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def git_head(repo: Path) -> str | None:

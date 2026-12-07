@@ -1,0 +1,11 @@
+# 统一用 LF，避免在 Windows 上检出成 CRLF 后到处出现“文件内容变了”。
+* text=auto eol=lf
+
+# 快照是逐字节比对 sha256 的，绝对不能被换行符转换碰。
+fixtures/snapshot/** -text
+
+# 二进制资产
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

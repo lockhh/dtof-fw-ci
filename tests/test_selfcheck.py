@@ -111,7 +111,9 @@ def test_snapshot_manifest(settings) -> None:
             rel = str(item["path"])
             path = root / project / rel
             assert path.is_file(), f"清单里有、磁盘上没有：{project}/{rel}"
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            # 换行符归一：Windows 上 core.autocrlf 会把 LF 变成 CRLF，
+            # 快照清单记的是原始字节，不能因为检出平台不同就判失败。
+            digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             assert digest == item.get("sha256"), f"{project}/{rel} 内容与快照清单不一致"
             checked += 1
     assert checked >= 10, f"快照只记录了 {checked} 个文件，太少"

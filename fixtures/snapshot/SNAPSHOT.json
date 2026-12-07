@@ -12,47 +12,47 @@
       {
         "path": "24CXX/bootloader.h",
         "bytes": 1924,
-        "sha256": "520da91abe80cb15d326f49f11b9c5587d496d3b674e2241f7a455257a0ed9a2"
+        "sha256": "35709907f9e7ee2b118f1dfdad0188ab87dacf5116709ef4b56ec212faa1338c"
       },
       {
         "path": "24CXX/bootloader.c",
         "bytes": 5114,
-        "sha256": "d256ce372e42ae61d87f8fa583ee8c2fe168ddc5f67f1200bedbe9e9f3d129ca"
+        "sha256": "cf455b77649909553de61a2478eeec00932209ce59904384797748bca37884bd"
       },
       {
         "path": "24CXX/cdb.h",
         "bytes": 7905,
-        "sha256": "c9eafbbe36548d5104feec2ad7d56fa7eb6397253808f63a7239c1d7c91841ee"
+        "sha256": "f8aa4b2386d1ec623f6ef5e41db3b0ae048a53b795e8d8b2f20c3c83d36e1629"
       },
       {
         "path": "24CXX/cdb_crc_32.c",
         "bytes": 4222,
-        "sha256": "7fc6eb1f7e806e0f4ba8740950cf9aa41ad832916d6fd3cf92d9a002e58df923"
+        "sha256": "857e97e3e8df4437a4491732ceedc36bb4643be5cce5fb842717546093d85f3e"
       },
       {
         "path": "24CXX/cdb_data_handle.c",
         "bytes": 30684,
-        "sha256": "b8392f041e1a6fc47235c13ebaa90d9c5654fb673b4c1971a22aaa31491ac48d"
+        "sha256": "7b28c7ea0064c08a672175c423b195b32d78898d94f161f0a51dd44f76b9d229"
       },
       {
         "path": "24CXX/i2c.c",
         "bytes": 20903,
-        "sha256": "8dd87d356a3ec29a964e1d22fbf7a1e80ea5cdf9bc3ecc465eafa39e49c2e0ac"
+        "sha256": "0afa4018da8c1d558fdde7168292b641fde6ca8c03fabcaa3e9713e65a2e3d8c"
       },
       {
         "path": "24CXX/timer.c",
         "bytes": 5179,
-        "sha256": "eaf4539e3b20b732c30c3c22be67553ea087817c19a2d7a9b1866a241832a618"
+        "sha256": "258d337db9e52f867303e9925ac4820b635417131e4ff73ef2fba57a96c3563b"
       },
       {
         "path": "LOG/life_cnt.c",
         "bytes": 3223,
-        "sha256": "34cf88e896b55f0a1d1c0d285c25c6887b635d37f4a76493d7307c8bbab06824"
+        "sha256": "d78f80218f5993b1a52b5dd870bfb372cb00511be24c9e9354706d93b0293e2f"
       },
       {
         "path": "LOG/life_cnt.h",
         "bytes": 2313,
-        "sha256": "e68a3fd55c2d638843ebdb459f0805374d7cf7c36e5bdd71bad732d6c5a40802"
+        "sha256": "fbf4f3cd3658bb9b554bea4ea2bfdbd42e35691b246377d4c2550abd79d0077f"
       }
     ]
   },
@@ -63,7 +63,7 @@
       {
         "path": "main.c",
         "bytes": 5969,
-        "sha256": "b80d9426a6a3b402cca0867c1c016fd9a42a9cf55954f8b72d6387a9c6a69b77"
+        "sha256": "b30c598859e03bae178c677c2d433e578df1363a2c33ee21f578ddb96a17bd31"
       },
       {
         "path": "24CXX/bootloader.h",
@@ -73,27 +73,27 @@
       {
         "path": "24CXX/cdb.h",
         "bytes": 12117,
-        "sha256": "989a76e05f14bd86e2b5e19c7e2270f8921693eb59bee6ad2f66ce45e1d69fbd"
+        "sha256": "8eba934687ec6263aca211248e30779fb40428d94d491a18f3e4f85c1afe9a5e"
       },
       {
         "path": "24CXX/cdb_data_handle.c",
         "bytes": 119661,
-        "sha256": "7e8f4c92760bccd97a25197d4e61daa8d9562b44c922ec9fb4ae0ee67cf00f4c"
+        "sha256": "8e496831d74d75006f43dd020d2aebc7aa384958373f43ef433b1f00dc8da0c1"
       },
       {
         "path": "24CXX/control.h",
         "bytes": 26191,
-        "sha256": "804b1202b845944582a06603ea78c32e5a294c72f184574c71d2cb3a6d728f1d"
+        "sha256": "7fa8a8db34537c52252d07408fb89dc895c9fee5511a00f9afb2044bcec73580"
       },
       {
         "path": "24CXX/control.c",
         "bytes": 71210,
-        "sha256": "25efde012abf582a9d4497d3dbf87fc71a5f748cac91dd80683e6d5b219b2f64"
+        "sha256": "6c2fbf62b298953812cf9a70c3266a7d17bf797e00132d731ceda49fedadae27"
       },
       {
         "path": "24CXX/i2c.c",
         "bytes": 36820,
-        "sha256": "3493263f597028faa69a1cc3a2c5dbd77dafa183ac9a51515decf1caa598756d"
+        "sha256": "85f50b5b8e2da8305c6b60a5aa745a9a5ac24855abbfc8bd9f6a44549d6a5749"
       },
       {
         "path": "24CXX/i2c.h",
@@ -103,7 +103,7 @@
       {
         "path": "24CXX/gpio_cfg.c",
         "bytes": 7554,
-        "sha256": "f086e40abc374fd15ae5a35dce533d69f8805ded0faee28e5e92741a8a650e91"
+        "sha256": "7fb8bda4771152f38adc1b7081e3b3896ebab04fcc5795528ceb5012f3d8fda4"
       },
       {
         "path": "24CXX/ntc.c",
@@ -113,102 +113,102 @@
       {
         "path": "LOG/log_base.c",
         "bytes": 5307,
-        "sha256": "147df94c491b5730c2df936af45ef5e3f127952e308406a0f10cdc7e2934d2c7"
+        "sha256": "44cd962ed3935428af565eed0e714671dbd881a701aa5a6f5c557c7e2f24a4bb"
       },
       {
         "path": "LOG/log_base.h",
         "bytes": 1197,
-        "sha256": "a715d4d1ddee53153a158d5c228329344310e45bf8f9ce579bd744c148785339"
+        "sha256": "8d31599a139e77acf017a0d4c05c2e20845b905596ae06bb699d2eecf7ca4093"
       },
       {
         "path": "LOG/log_alarm.c",
         "bytes": 6773,
-        "sha256": "8903a105916ae0d15a935a1a2cb965f3cb06163d991b67a340eead494bfa10b1"
+        "sha256": "0f86f2a7597de217933fe300f527bdec3f6036256ded37d87dd3ddbbd5eefe2c"
       },
       {
         "path": "LOG/log_alarm.h",
         "bytes": 1303,
-        "sha256": "d6a928ac0d9a0bf92dcf58011f4a56abadd1ae9a389691a608e25c06ed4964e0"
+        "sha256": "b2e8771ae213c8c0cf9efc67cfe142fba4553b3910c53eac9086570b4b9c4a73"
       },
       {
         "path": "LOG/log_alarm_inter.h",
         "bytes": 1013,
-        "sha256": "897b5e8bc65d4d07744592e4090de3fe84c1824b73872cbe83cd148f6f24ef86"
+        "sha256": "fcaf9282193a11da459e7ae212cd86bd0369288c4e784c5e0d25d4d7422ee3f9"
       },
       {
         "path": "LOG/log_perf.h",
         "bytes": 605,
-        "sha256": "335c4ff770a49eb90cbc7248ca2011d9aeb7ae45f8c03fea7a3ed6a1493984c5"
+        "sha256": "4738d4c50552b7a19cf0d12b23bc1486df79a01a237dc21158bc6f68ca14e93f"
       },
       {
         "path": "LOG/log_perf_inter.h",
         "bytes": 1292,
-        "sha256": "96d93bffe658350d027eca1eb13c2713cc0c85f98fd8be7fd6ae3021b10e2cd9"
+        "sha256": "f94952660dcbd19df12db1131f24238bfd3d0475bae8909d892407d27e79ff6a"
       },
       {
         "path": "LOG/log_op.h",
         "bytes": 1859,
-        "sha256": "e772b8c42a7b732f52217c7ece96e086c02ccbd9d6250a295ec6b1500787c063"
+        "sha256": "dcaab5f54ce9c5c706281650547a5136d805a00322d078de86d85f0a06fe931d"
       },
       {
         "path": "LOG/log_op_inter.h",
         "bytes": 985,
-        "sha256": "93b7c4c404c918b6b445136694b9ed8eb24ed6756581da3a9a41ad0fb2d4dce6"
+        "sha256": "340bf45992c2c5712b81f9a7399aeeca1eb11fb73b6514a9896fffdc148720ce"
       },
       {
         "path": "LOG/log_dead.h",
         "bytes": 827,
-        "sha256": "1b8760eba36e0e9a29a1a53f089b4961268eb08104d4301fe10ab1094ecdeb32"
+        "sha256": "3225d80a91d4ee5053ea2bd014ed5afff0c9228a98cfe2eed360a36d9291fcb1"
       },
       {
         "path": "LOG/log_dead.c",
         "bytes": 4924,
-        "sha256": "7350884d808e7608389cf089c531edd37f318abe54bf80273b21761284a07a44"
+        "sha256": "f559b5b8ace49b62aa0d13e23881ac0b5fdb9e00a2b3ba72816cadc67d8fde3f"
       },
       {
         "path": "LOG/log_dead_inter.h",
         "bytes": 3409,
-        "sha256": "8c8b7e0d955e77d6077f677f68f30b1c65dcd6cbd73b6e893785435fc5a4db63"
+        "sha256": "65776b0a7913e04d4d7f6a8fc8a99bf9de939b8c23d30d76f03eaac359da1fe9"
       },
       {
         "path": "LOG/life_cnt.c",
         "bytes": 3223,
-        "sha256": "34cf88e896b55f0a1d1c0d285c25c6887b635d37f4a76493d7307c8bbab06824"
+        "sha256": "d78f80218f5993b1a52b5dd870bfb372cb00511be24c9e9354706d93b0293e2f"
       },
       {
         "path": "LOG/life_cnt.h",
         "bytes": 2313,
-        "sha256": "e68a3fd55c2d638843ebdb459f0805374d7cf7c36e5bdd71bad732d6c5a40802"
+        "sha256": "fbf4f3cd3658bb9b554bea4ea2bfdbd42e35691b246377d4c2550abd79d0077f"
       },
       {
         "path": "ALARM/alarm_handle_sum.c",
         "bytes": 21874,
-        "sha256": "0138a24c2bfd4fa30f99a66738b2dd9944b3c03bfec263144fea56b3b598ae82"
+        "sha256": "0d30957bdf8e8f72fc3d971d6df6e8495b20204deaf07b1405d8f7b8d9d1c7f8"
       },
       {
         "path": "ALARM/alarm_handle_defs.h",
         "bytes": 19695,
-        "sha256": "ef3da79b237195f62b7aec504ceee14d0db49c969147865b209430265efab2f9"
+        "sha256": "acb8f85fd0007e875f2e8c39ba4bf7099ec2fbd626528da0265fa7d577813c67"
       },
       {
         "path": "ALARM/mcu_power_alarm.c",
         "bytes": 50019,
-        "sha256": "9cc69a3f8050d0b5416cee552a7a1e4b032d38b3330b370e7d644668c04049c0"
+        "sha256": "f288d07deb371d49351b6c5b564f87c376378d46550de3bf8c04ed354f5faed8"
       },
       {
         "path": "ADC/adc.c",
         "bytes": 24415,
-        "sha256": "7cbd431f600b98adcf71be3bd4cdf89521b1f28caea96eee58d0c5954011cd96"
+        "sha256": "c91bd2b612b946f267ba3c6fecc2a3857275311e3421a73d829720fa41321e33"
       },
       {
         "path": "SG/upgrade/sg_fw_upgrade.h",
         "bytes": 5194,
-        "sha256": "31aea300f413a2694c047e1f285e194e50d7fa3ea366390100e2ad18969565c5"
+        "sha256": "239bce4c29666b4ec34934ab61004221f880c13b4591f0ac8e9a03878648754f"
       },
       {
         "path": "SG/config/sg_config.h",
         "bytes": 15219,
-        "sha256": "1504a5608924619ad7b57dc452bcd061e7d8576918448700b426b08ef9490ed1"
+        "sha256": "86ebc4068e0b5e5d3e7d78cc3b3fe524a1f4355eaad4746ec577bea62498baf9"
       }
     ]
   }
