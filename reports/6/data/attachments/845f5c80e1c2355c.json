@@ -1,0 +1,186 @@
+[
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 389,
+    "message": "pmic_alarm_register.pgbuck2_alarm 是 1 位位域，被赋值为 0x2（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 390,
+    "message": "pmic_alarm_register.pgbuck3_alarm 是 1 位位域，被赋值为 0x4（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 391,
+    "message": "pmic_alarm_register.pgbuck4_alarm 是 1 位位域，被赋值为 0x8（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 392,
+    "message": "pmic_alarm_register.otempp_alarm 是 1 位位域，被赋值为 0x4000（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 393,
+    "message": "pmic_alarm_register.otwarning_alarm 是 1 位位域，被赋值为 0x8000（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 472,
+    "message": "pmic_alarm_register.pgbuck2_alarm 是 1 位位域，被赋值为 0x2（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 473,
+    "message": "pmic_alarm_register.pgbuck3_alarm 是 1 位位域，被赋值为 0x4（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 474,
+    "message": "pmic_alarm_register.pgbuck4_alarm 是 1 位位域，被赋值为 0x8（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 475,
+    "message": "pmic_alarm_register.otempp_alarm 是 1 位位域，被赋值为 0x4000（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "bitfield-truncation",
+    "severity": "error",
+    "file": "app/ALARM/alarm_handle_sum.c",
+    "line": 476,
+    "message": "pmic_alarm_register.otwarning_alarm 是 1 位位域，被赋值为 0x8000（能存的最大值 0x1），高位全部丢失",
+    "hint": "pmic_err_info_t 里该字段声明为 1 bit；要么加宽字段，要么把表达式搬到 uint8_t 变量后再判断"
+  },
+  {
+    "rule": "interrupt-safety",
+    "severity": "error",
+    "file": "app/24CXX/i2c.c",
+    "line": 796,
+    "message": "在 I2C1_ER_IRQHandler 里关闭中断使能，中断处理完 MCU 将不再响应",
+    "hint": "错误中断里只清标志、置错误态；确需停用请在主循环里做，并留恢复路径"
+  },
+  {
+    "rule": "variable-shadowing",
+    "severity": "error",
+    "file": "app/24CXX/control.c",
+    "line": 1447,
+    "message": "局部数组 otp_head 与全局变量同名（app/24CXX/control.c:72），函数内对它的读写不会作用到全局变量上",
+    "hint": "改局部变量名；这类遮蔽会让初始化/上报代码静默失效"
+  },
+  {
+    "rule": "watchdog-not-armed",
+    "severity": "error",
+    "file": "app/main.c",
+    "line": 157,
+    "message": "调用 fwdgt_counter_reload() 喂狗，但工程里没有 fwdgt_init()，看门狗从未启动",
+    "hint": "要么补 fwdgt_init(分频/重装)，要么删掉喂狗调用"
+  },
+  {
+    "rule": "watchdog-not-armed",
+    "severity": "error",
+    "file": "boot/24CXX/i2c.c",
+    "line": 470,
+    "message": "定义了 fwdgt_init()，但全工程没有任何地方调用它，看门狗不会启动",
+    "hint": "在主循环之前调一次 fwdgt_init()；否则满地的喂狗调用都是空操作"
+  },
+  {
+    "rule": "busy-wait-no-timeout",
+    "severity": "warning",
+    "file": "app/ADC/adc.c",
+    "line": 225,
+    "message": "adc_read 里用 while 死等硬件标志，且没有超时变量",
+    "hint": "加最大等待次数；对端掉线时这里会把整个主循环（含喂狗）卡死"
+  },
+  {
+    "rule": "ota-flag-never-set",
+    "severity": "warning",
+    "file": "boot/24CXX/cdb_data_handle.c",
+    "line": 243,
+    "message": "「升级完成置 OTA_OK」的赋值被注释掉了，Boot 到点不会自动跳转",
+    "hint": "升级流程依赖上位机额外发 0x0011 复位；若是有意为之，请在文档里写明"
+  },
+  {
+    "rule": "unchecked-length",
+    "severity": "warning",
+    "file": "app/24CXX/cdb_data_handle.c",
+    "line": 1809,
+    "message": "cdb_control.cdb_cmd_chk_length < 4 的分支里没有 return，下面仍用 cdb_control.cdb_cmd_chk_length-4 当下标",
+    "hint": "长度检查失败必须 return（或跳到统一出口），否则负下标越界读"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "app/24CXX/cdb_data_handle.c",
+    "line": 88,
+    "message": "18 处硬编码 Flash 地址（0x08000000, 0x080050bc, 0x08005400, 0x08005420, 0x08006000, 0x08023000…）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "app/24CXX/control.c",
+    "line": 290,
+    "message": "46 处硬编码 Flash 地址（0x08000eac, 0x08005000, 0x08005004, 0x0800500c, 0x08005010, 0x08005020…）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "app/24CXX/gpio_cfg.c",
+    "line": 97,
+    "message": "6 处硬编码 Flash 地址（0x08000008, 0x08000010, 0x08000018, 0x08000b29, 0x08000b2d, 0x08000e25）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "app/main.c",
+    "line": 50,
+    "message": "1 处硬编码 Flash 地址（0x08006000）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "boot/24CXX/cdb_data_handle.c",
+    "line": 250,
+    "message": "15 处硬编码 Flash 地址（0x08000000, 0x08005400, 0x08005420, 0x08005800, 0x08006000）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  },
+  {
+    "rule": "flash-magic-literal",
+    "severity": "info",
+    "file": "boot/main.c",
+    "line": 77,
+    "message": "15 处硬编码 Flash 地址（0x08000000, 0x08005400, 0x08006000, 0x08023000, 0x08028000）",
+    "hint": "建议统一走 bootloader.h 的宏，或加一句注释说明这个地址属于哪个分区"
+  }
+]

@@ -1,0 +1,1 @@
+WARNING busy-wait-no-timeout     app/ADC/adc.c:225                        adc_read 里用 while 死等硬件标志，且没有超时变量

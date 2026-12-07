@@ -1,8 +1,50 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<title>TM-SA100 固件质量门禁报告</title>
-<meta http-equiv="refresh" content="0; url=./reports/4/">
-<style>body{font-family:system-ui;background:#0b1b33;color:#e6f1ff;display:grid;place-items:center;height:100vh;margin:0}a{color:#22d3ee}</style>
-</head><body>
-<p>正在打开第 4 次构建的报告… <a href="./reports/4/">点这里</a></p>
-</body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TM-SA100 固件质量门禁</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1b33;color:#e6f1ff;
+  font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.mark{width:44px;height:44px;flex:0 0 44px}
+h1{font-size:22px;margin:0}
+.sub{color:#8ea2c6;margin:2px 0 22px;font-size:13px}
+a{color:#22d3ee;text-decoration:none}
+a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0 26px}
+.card{background:#13294a;border:1px solid #23406b;border-radius:12px;padding:14px 16px}
+.card .k{color:#8ea2c6;font-size:12px;letter-spacing:.04em}
+.card .v{font-size:26px;font-weight:600;margin-top:4px}
+.card .h{color:#8ea2c6;font-size:12px;margin-top:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid #23406b;
+  background:#13294a;font-size:14px}
+.btn.primary{background:#22d3ee;border-color:#22d3ee;color:#04202b;font-weight:600}
+table.grid{width:100%;border-collapse:collapse;background:#13294a;
+  border:1px solid #23406b;border-radius:12px;overflow:hidden;font-size:13px}
+table.grid th{text-align:left;padding:10px 12px;color:#8ea2c6;font-weight:500;
+  border-bottom:1px solid #23406b;white-space:nowrap}
+table.grid td{padding:10px 12px;border-bottom:1px solid #23406b;white-space:nowrap}
+table.grid tr:last-child td{border-bottom:none}
+table.grid tr.latest td{background:rgba(34,211,238,.07)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+code{font-family:ui-monospace,Consolas,monospace;color:#8ea2c6}
+.chart{width:100%;height:auto;margin:6px 0 22px}
+h2{font-size:16px;margin:30px 0 10px}
+.note{color:#8ea2c6;font-size:12.5px;margin-top:18px}
+footer{margin-top:40px;color:#8ea2c6;font-size:12px;border-top:1px solid #23406b;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0b1b33" stroke="#22d3ee" stroke-width="2"/><circle cx="24" cy="24" r="14" fill="none" stroke="#22d3ee" stroke-width="2" opacity=".7"/><circle cx="24" cy="24" r="6" fill="none" stroke="#22d3ee" stroke-width="2" opacity=".5"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8" stroke="#22d3ee" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#f59e0b"/></svg><div><h1>TM-SA100 固件质量门禁</h1><div class="sub">静态检查 → 测试用例 → Allure 中文报告，全流程自动执行</div></div></header>
+<div class="cards"><div class="card"><div class="k">最新构建</div><div class="v">#6</div><div class="h" style="color:#34d399">通过</div></div><div class="card"><div class="k">用例通过</div><div class="v">84/91</div><div class="h">通过率 92.3%</div></div><div class="card"><div class="k">静态问题</div><div class="v">0/1</div><div class="h">error / warning · 基线折抵 16</div></div><div class="card"><div class="k">构建总数</div><div class="v">5</div><div class="h">最近一次 2026-12-07 02:04:55</div></div></div><div class="bar"><a class="btn primary" href="./reports/6/">打开最新报告 #6</a><a class="btn" href="./trend/">查看趋势与历史</a><a class="btn" href="https://github.com/lockhh/dtof-fw-ci/actions/runs/47733088682">查看本次 CI 日志</a></div><h2>最近构建</h2><table class="grid"><thead><tr><th>#</th><th>结论</th><th>静态</th><th>用例</th><th>通过率</th><th>提交</th><th>时间</th><th>链接</th></tr></thead><tbody><tr class="latest"><td>#6</td><td><span class="dot" style="background:#34d399"></span>通过</td><td>error 0 · warning 1</td><td>84/91 通过</td><td>92.3%</td><td><code>1766fe326adc</code></td><td>2026-12-07 02:04:55</td><td><a href="./reports/6/">报告</a> · <a href="https://github.com/lockhh/dtof-fw-ci/actions/runs/47733088682">日志</a></td></tr><tr><td>#4</td><td><span class="dot" style="background:#34d399"></span>通过</td><td>-</td><td>79/86 通过</td><td>91.9%</td><td><code>-</code></td><td>1796608038565</td><td><a href="./reports/4/">报告</a></td></tr><tr><td>#3</td><td><span class="dot" style="background:#34d399"></span>通过</td><td>-</td><td>79/86 通过</td><td>91.9%</td><td><code>-</code></td><td>1796607325069</td><td><a href="./reports/3/">报告</a></td></tr><tr><td>#2</td><td><span class="dot" style="background:#34d399"></span>通过</td><td>-</td><td>79/86 通过</td><td>91.9%</td><td><code>-</code></td><td>1796607224367</td><td><a href="./reports/2/">报告</a></td></tr><tr><td>#1</td><td><span class="dot" style="background:#34d399"></span>通过</td><td>-</td><td>79/86 通过</td><td>91.9%</td><td><code>-</code></td><td>1796607047037</td><td><a href="./reports/1/">报告</a></td></tr></tbody></table><p class="note">只保留最近若干次报告，趋势图里的每一根柱子对应一次构建：绿=通过、红=失败、灰=跳过。</p>
+<footer>TM-SA100 固件质量门禁 · 由 dtof_fw_ci 自动生成 · 报告与日志均可从上方表格进入</footer>
+</div>
+</body>
+</html>
