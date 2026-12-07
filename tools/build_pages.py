@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-from datetime import datetime
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -56,6 +56,17 @@ def load_json(path: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def _fmt_time(value) -> str:
+    """统一时间显示：ISO 串截到秒；Allure summary 里的毫秒 epoch 也转成 UTC 时间。"""
+    if value is None or value == "":
+        return "-"
+    text = str(value)
+    if text.isdigit():
+        seconds = int(text[:10])
+        return datetime.fromtimestamp(seconds, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    return text[:19].replace("T", " ")
 
 
 def collect_rows(pages_dir: Path | None, current: dict, extra_status: Path | None) -> list[dict]:
@@ -229,7 +240,7 @@ def trend_table(rows: list[dict], latest_run: int | None) -> str:
             f'<td><span class="dot" style="background:{color}"></span>{text}</td>'
             f"<td>{static_text}</td><td>{tests_text}</td><td>{rate_text}</td>"
             f'<td><code>{escape(str(row.get("sha") or "-"))}</code></td>'
-            f'<td>{escape(str(row.get("generated_at") or "-")[:19].replace("T", " "))}</td>'
+            f'<td>{escape(_fmt_time(row.get("generated_at")))}</td>'
             f"<td>{link}</td></tr>"
         )
     return f'<table class="grid"><thead>{head}</thead><tbody>{"".join(body)}</tbody></table>'
@@ -315,7 +326,7 @@ def build_index(rows: list[dict], latest: dict | None) -> str:
             f'<div class="v">{fmt(static.get("errors"))}/{fmt(static.get("warnings"))}</div>'
             f'<div class="h">error / warning · 基线折抵 {fmt(static.get("baselined"))}</div></div>',
             f'<div class="card"><div class="k">构建总数</div><div class="v">{len(rows)}</div>'
-            f'<div class="h">最近一次 {escape(str(latest_row.get("generated_at") or "")[:19].replace("T", " "))}</div></div>',
+            f'<div class="h">最近一次 {escape(_fmt_time(latest_row.get("generated_at")))}</div></div>',
         ]
     )
     links = (
