@@ -1,0 +1,1 @@
+ERROR   variable-shadowing       app/24CXX/control.c:1447                 局部数组 otp_head 与全局变量同名（app/24CXX/control.c:72），函数内对它的读写不会作用到全局变量上

@@ -1,0 +1,4 @@
+用例：log_base::write_success_advances_pointer
+结果：pass
+位置：host/cases/test_log_base.c:0
+信息：
