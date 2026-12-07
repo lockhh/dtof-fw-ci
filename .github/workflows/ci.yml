@@ -109,14 +109,31 @@ jobs:
           path: build/gate-static.json
           if-no-files-found: ignore
 
-      # 主分支上把报告发到 GitHub Pages：https://<owner>.github.io/<repo>/reports/<run>/
+      # 主分支上把报告发到 GitHub Pages：https://<owner>.github.io/<repo>/
+      # 根目录放一个跳转页，永远指向最近一次的报告，省得每次去记 run 号。
+      - name: 准备 Pages 站点（根跳转页 + 本次报告）
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          mkdir -p "public/reports/$RUN"
+          cp -r build/allure-report/. "public/reports/$RUN/"
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="zh-CN"><head><meta charset="utf-8">' \
+            '<title>TM-SA100 固件质量门禁报告</title>' \
+            "<meta http-equiv=\"refresh\" content=\"0; url=./reports/$RUN/\">" \
+            '<style>body{font-family:system-ui;background:#0b1b33;color:#e6f1ff;display:grid;place-items:center;height:100vh;margin:0}a{color:#22d3ee}</style>' \
+            '</head><body>' \
+            "<p>正在打开第 $RUN 次构建的报告… <a href=\"./reports/$RUN/\">点这里</a></p>" \
+            '</body></html>' > public/index.html
+
       - name: 发布报告到 GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: build/allure-report
-          destination_dir: reports/${{ github.run_number }}
+          publish_dir: ./public
           keep_files: true
 
   # ---------------------------------------------------------------------------
