@@ -1,0 +1,1 @@
+dead 区（app/LOG/log_dead_inter.h） 数据区 0xf80 字节不是单条 256 字节的整数倍，意味着写满时会截断一条
