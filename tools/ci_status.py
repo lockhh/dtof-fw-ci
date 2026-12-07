@@ -17,6 +17,10 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from console_utf8 import enable
+
+enable()
+
 ROOT = Path(__file__).resolve().parent.parent
 
 

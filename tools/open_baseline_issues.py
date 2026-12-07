@@ -28,6 +28,10 @@ from pathlib import Path
 
 import yaml
 
+from console_utf8 import enable
+
+enable()
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / ".github" / "issue_body_template.md"
 API = "https://api.github.com"

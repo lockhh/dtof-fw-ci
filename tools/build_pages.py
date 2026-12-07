@@ -23,6 +23,10 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
+from console_utf8 import enable
+
+enable()
+
 COLORS = {
     "bg": "#0b1b33",
     "panel": "#13294a",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +20,11 @@ def run(script: str, *args: str) -> subprocess.CompletedProcess:
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         errors="replace",
+        # Windows 的英文 runner 默认 cp1252，脚本里的中文 print 会直接崩；
+        # 显式要求子进程用 UTF-8，顺带验证脚本自己的 console_utf8 兜底是否生效。
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
 
 

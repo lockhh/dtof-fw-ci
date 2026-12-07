@@ -16,6 +16,9 @@ permissions:
 env:
   PYTHON_VERSION: "3.11"
   ALLURE_VERSION: "2.34.1"
+  # Windows 英文 runner 默认 cp1252；脚本里的中文输出必须走 UTF-8
+  PYTHONIOENCODING: "utf-8"
+  PYTHONUTF8: "1"
 
 jobs:
   # ---------------------------------------------------------------------------

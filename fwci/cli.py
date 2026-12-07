@@ -19,6 +19,14 @@ from .firmware import Firmware
 from .gate import run_static_gate, write_summary
 from .rules import summarize
 
+def _utf8_console() -> None:
+    """Windows 的英文 runner 默认代码页是 cp1252，直接打印中文会抛 UnicodeEncodeError。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
 EXIT_OK = 0
 EXIT_GATE_FAILED = 1
 EXIT_ENV_ERROR = 2
@@ -213,6 +221,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _utf8_console()
     parser = build_parser()
     args = parser.parse_args(argv)
     if not getattr(args, "func", None):
