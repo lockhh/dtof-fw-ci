@@ -118,6 +118,23 @@ class Firmware:
     def defines_named(self, name: str) -> list[Define]:
         return [d for d in self.defines if d.name == name]
 
+    def defmap_in(self, project: str) -> dict[str, Define]:
+        """只取某个工程的宏表（project 取 rel 的第一段：boot / app）。"""
+        out: dict[str, Define] = {}
+        for d in self.defines:
+            if d.rel.split("/", 1)[0] == project:
+                out.setdefault(d.name, d)
+        return out
+
+    def eval_define_in(self, project: str, name: str) -> int | None:
+        """按工程分别求值：契约检查要比较的是「Boot 里的值」和「App 里的值」。
+
+        直接用 eval_define 会查合并后的宏表（同名取第一个），两边永远相等，
+        跨工程的一致性检查就形同虚设。
+        """
+        scope = _ScopedDefines(self.defmap_in(project))
+        return scope.eval_define(name)
+
     def eval_define(self, name: str, _seen: frozenset[str] = frozenset()) -> int | None:
         """尽量把宏表达式求成整数；求不出返回 None。"""
         d = self.defmap.get(name)
@@ -221,6 +238,19 @@ class Firmware:
 
 _NUM = re.compile(r"0[xX][0-9A-Fa-f]+[uUlL]*|\d+[uUlL]*|[A-Za-z_]\w*")
 _ALLOWED = re.compile(r"^[0-9a-fA-FxX()+\-*/<>|&~ \t]+$")
+
+
+class _ScopedDefines:
+    """只带一份宏表的求值作用域，供 eval_expression 递归展开使用。"""
+
+    def __init__(self, defmap: dict[str, Define]) -> None:
+        self.defmap = defmap
+
+    def eval_define(self, name: str, _seen: frozenset[str] = frozenset()) -> int | None:
+        d = self.defmap.get(name)
+        if d is None or name in _seen:
+            return None
+        return eval_expression(d.value, self, _seen | {name})
 
 
 def eval_expression(expr: str, fw: Firmware, seen: frozenset[str] = frozenset()) -> int | None:

@@ -180,7 +180,7 @@ def shared_symbol_drift(fw: Firmware, names: tuple[str, ...] = SHARED_SYMBOLS) -
         by_project: dict[str, list[int | None]] = {}
         for definition in definitions:
             project = definition.rel.split("/", 1)[0]
-            by_project.setdefault(project, []).append(fw.eval_define(name))
+            by_project.setdefault(project, []).append(fw.eval_define_in(project, name))
         if len(by_project) < 2:
             project = next(iter(by_project))
             issues.append(f"{name} 只在 {project} 工程里有定义，另一个工程看不到同一份约定")
