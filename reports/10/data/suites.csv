@@ -1,0 +1,124 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-APP-SHADOW-OTP-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","寿命计数 · power_on_u16_saturation","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","CDB 帧编解码往返一致（含 CRC32）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","静态检查警告不超预算","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","Flash 分区地图与固件宏一致","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","日志环 · upload_addr_empty_window","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","看门狗必须真的被启动","tests","Mon Dec 07 03:32:58 UTC 2026","skipped","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"锚点来自在板上（gcc 4.7 + 真实表）跑出来的值，见 host/cases/test_crc32.c。","0","CRC32 与固件实测向量一致","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","日志环 · upload_addr_filled_window","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","CRC32 校验 · determinism","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","0","Boot 升级完成后必须自己置位 ota_ok","tests","Mon Dec 07 03:32:59 UTC 2026","skipped","Mon Dec 07 03:32:59 UTC 2026","","test_static","",""
+"","0","寿命计数 · mismatch_flag_set_on_bad_reconcile","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","日志环 · read_below_min_fails","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-APP-PMIC-BITFIELD-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-APP-I2C-ER-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","日志环 · header_init_boundaries","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","共用宏取值一致：FLASH_END","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","1","日志环 · read_folds_high_address","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","寿命计数 · first_power_on","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","1","CRC32 校验 · null_data","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","1","CDB 帧编解码往返一致（含 CRC32）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-BOOT-WDT-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","日志环 · header_init_valid_pointer","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","长度不足时必须提前返回，不能用负数当下标","tests","Mon Dec 07 03:32:59 UTC 2026","skipped","Mon Dec 07 03:32:59 UTC 2026","","test_static","",""
+"固件用反射多项式 0xC8DF352F；标准 CRC-32 是 0xEDB88320。
+
+    这条用例是""护栏""：哪天有人把 fwci/crc32.py 改成标准算法，
+    它会立刻失败，避免契约帧的 CRC 和固件悄悄错开。
+    ","0","固件 CRC32 不是标准 CRC-32（已知差异，防误改）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","CDB 帧编解码往返一致（含 CRC32）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","21","test_ci_status_collects_static_and_tests","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_pages_site","",""
+"","1","日志环 · verify_align_down","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","1","共用宏取值一致：APP_EXE_FLAG_ADDR","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","CRC32 校验 · empty_input","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","50","test_open_baseline_issues_dry_run","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_pages_site","",""
+"","1","主机测试能跑起来（编译环境可用）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_host","",""
+"","0","I2C 错误中断里不能关掉自己的中断使能","tests","Mon Dec 07 03:32:58 UTC 2026","skipped","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","日志环 · ring_write_saves_pointer","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","共用宏取值一致：OTA_OK","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","bootloader 与寿命计数源码逐字节相同","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","1","CRC32 校验 · bit_flip_avalanche","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","0","共用宏取值一致：OTA_NO_OK","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","C 解析器在合成代码上行为正确","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_selfcheck","",""
+"","0","日志环 · write_fail_keeps_pointer","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","10","test_github_templates_are_valid_yaml","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_pages_site","",""
+"","1","共用宏取值一致：PAGE_SIZE","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","共用宏取值一致：APPLICATIONADDRESS2","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","日志环 · upload_addr_wrap_window","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","寿命计数 · magic_corrupt_falls_back_to_defaults","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","解析结果自洽：函数名与结构体字段没有明显错乱","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","主机单元测试通过率达标","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_host","",""
+"","0","EEPROM 日志分区布局合法","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","共用宏取值一致：DATAFLASH_END","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-APP-CRC-GUARD-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","1","CDB 错误码表两工程一致","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","1","快照清单存在且与文件一致","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_selfcheck","",""
+"","0","共用宏取值一致：LIFE_CNT_FLAG_MISMATCH","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","共用宏取值一致：APPLICATIONADDRESS1","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"静态检查就把门禁拦下时没有报告，站点仍要生成（只是没有报告可点）。","24","test_build_pages_survives_missing_report","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_pages_site","",""
+"","0","寿命计数 · ota_counter_increments","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","日志环 · upload_addr_always_in_range","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","共用宏取值一致：DATAFLASH_BASE","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","已登记契约问题仍然存在：BUG-APP-DEAD-LOG-CAP-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","CRC32 校验 · check_vector_extra","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","0","寿命计数 · crc_corrupt_falls_back_to_defaults","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","配置能加载且关键字段齐全","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_selfcheck","",""
+"","0","CDB 帧校验：坏长度、坏 CRC 必须拒绝","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","CDB 帧编解码往返一致（含 CRC32）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","1","寿命计数 · store_fail_still_publishes_ram","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","共用宏取值一致：TIMERECORDADDRESS","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","1","CRC32 与标准实现一致（防止测试基准本身错）","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_selfcheck","",""
+"","0","CRC32 校验 · check_vector_123456789","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-APP-WDT-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","寿命计数 · rmw_page_boundary","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"基线里登记的缺陷必须还能被规则抓到。
+
+    如果这里红了，说明缺陷已经被修好——是好事，去 config/gate.yaml 删掉对应条目即可。
+    留着过期基线等于给未来的同类问题永久开绿灯。
+    ","0","已知缺陷基线仍然有效：BUG-BOOT-OTA-FLAG-01","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","共用宏取值一致：FLASH_PAGE_SIZE","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","日志环 · write_success_advances_pointer","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","CRC32 校验 · null_crc_out","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","0","看门狗必须真的被启动","tests","Mon Dec 07 03:32:58 UTC 2026","skipped","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","寿命计数 · counter_saturation","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"解析器必须真的读到了东西，否则后面的""零问题""没有意义。","0","固件规模与解析健康度","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","日志环 · read_cross_ring_end","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","Allure 报告配置可驱动：语言、图标、标题都在","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_selfcheck","",""
+"","1","PMIC 告警字段是 1 位布尔，不能直接塞寄存器掩码","tests","Mon Dec 07 03:32:58 UTC 2026","skipped","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","局部变量不能遮蔽同工程的全局变量","tests","Mon Dec 07 03:32:58 UTC 2026","skipped","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","日志环 · header_init_out_of_range_low","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","日志环 · read_failure_propagates","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"除已登记缺陷外，不允许出现 error 级问题。","1","静态检查零阻断问题","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_static","",""
+"","0","共用宏取值一致：LIFE_CNT_MAGIC","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","CRC32 校验 · null_both","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[crc32","test_host","",""
+"","0","日志环 · header_init_out_of_range_high","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","0","寿命计数 · healthy_after_app_entry","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[life_cnt","test_host","",""
+"","0","共用宏取值一致：LIFE_CNT_FLASH_ADDR","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_contract","",""
+"","0","日志环 · rollover_to_min_write","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","test_host_case[log_base","test_host","",""
+"","26","test_build_pages_creates_index_trend_and_report","tests","Mon Dec 07 03:32:58 UTC 2026","passed","Mon Dec 07 03:32:58 UTC 2026","","test_pages_site","",""

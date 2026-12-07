@@ -1,0 +1,1 @@
+ERROR   interrupt-safety         app/24CXX/i2c.c:796                      在 I2C1_ER_IRQHandler 里关闭中断使能，中断处理完 MCU 将不再响应

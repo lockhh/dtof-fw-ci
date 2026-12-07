@@ -1,0 +1,1 @@
+ERROR   watchdog-not-armed       app/main.c:157                           调用 fwdgt_counter_reload() 喂狗，但工程里没有 fwdgt_init()，看门狗从未启动

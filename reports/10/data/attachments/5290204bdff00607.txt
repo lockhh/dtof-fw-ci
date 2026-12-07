@@ -1,0 +1,10 @@
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:389         pmic_alarm_register.pgbuck2_alarm 是 1 位位域，被赋值为 0x2（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:390         pmic_alarm_register.pgbuck3_alarm 是 1 位位域，被赋值为 0x4（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:391         pmic_alarm_register.pgbuck4_alarm 是 1 位位域，被赋值为 0x8（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:392         pmic_alarm_register.otempp_alarm 是 1 位位域，被赋值为 0x4000（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:393         pmic_alarm_register.otwarning_alarm 是 1 位位域，被赋值为 0x8000（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:472         pmic_alarm_register.pgbuck2_alarm 是 1 位位域，被赋值为 0x2（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:473         pmic_alarm_register.pgbuck3_alarm 是 1 位位域，被赋值为 0x4（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:474         pmic_alarm_register.pgbuck4_alarm 是 1 位位域，被赋值为 0x8（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:475         pmic_alarm_register.otempp_alarm 是 1 位位域，被赋值为 0x4000（能存的最大值 0x1），高位全部丢失
+ERROR   bitfield-truncation      app/ALARM/alarm_handle_sum.c:476         pmic_alarm_register.otwarning_alarm 是 1 位位域，被赋值为 0x8000（能存的最大值 0x1），高位全部丢失
