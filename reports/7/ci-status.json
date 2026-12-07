@@ -1,0 +1,25 @@
+{
+  "run": "7",
+  "run_url": "https://github.com/lockhh/dtof-fw-ci/actions/runs/47733899025",
+  "sha": "db6cf7fd0867",
+  "branch": "main",
+  "event": "push",
+  "gate": "success",
+  "generated_at": "2026-12-07T02:12:08+00:00",
+  "static": {
+    "ok": true,
+    "total": 23,
+    "errors": 0,
+    "warnings": 1,
+    "baselined": 16,
+    "cppcheck": false
+  },
+  "tests": {
+    "total": 91,
+    "passed": 84,
+    "failed": 0,
+    "skipped": 7,
+    "pass_rate": 0.9231,
+    "duration_ms": 998
+  }
+}

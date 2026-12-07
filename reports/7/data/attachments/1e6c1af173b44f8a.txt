@@ -1,0 +1,1 @@
+WARNING unchecked-length         app/24CXX/cdb_data_handle.c:1809         cdb_control.cdb_cmd_chk_length < 4 的分支里没有 return，下面仍用 cdb_control.cdb_cmd_chk_length-4 当下标
