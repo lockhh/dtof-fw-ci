@@ -1,0 +1,4 @@
+用例：log_base::upload_addr_filled_window
+结果：pass
+位置：host/cases/test_log_base.c:0
+信息：
