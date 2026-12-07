@@ -38,12 +38,27 @@ def test_host_pass_rate(settings, host_report) -> None:
     )
 
 
-@allure.title("主机用例：{host_case}")
+# 把 C 用例的模块前缀翻译成中文，标题里就是「CRC32 校验 · bit_flip_avalanche」这种可读名字。
+CASE_MODULES = {"crc32": "CRC32 校验", "life_cnt": "寿命计数", "log_base": "日志环"}
+
+
+def _case_title(name: str) -> str:
+    module, sep, short = name.partition("::")
+    if sep and short:
+        return f"{CASE_MODULES.get(module, module)} · {short}"
+    return name
+
+
+@allure.title("主机单元测试用例")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_host_case(host_case) -> None:
-    if isinstance(host_case, str):  # 占位参数：runner 没有产出任何用例
+def test_host_case(host_case, host_report) -> None:
+    if host_case == "<无主机用例>" or host_case.startswith("<"):  # 占位参数：runner 没有产出任何用例
         pytest.skip("host/run_host_tests.py 没有输出用例（见主机测试能跑起来那条）")
-    case = host_case
+    case = next((c for c in host_report.cases if str(c.get("case")) == host_case), None)
+    if case is None:
+        pytest.skip(f"本次主机测试结果里没有 {host_case}（可能编译失败）")
+    allure.dynamic.title(_case_title(host_case))
+    allure.dynamic.parameter("用例", host_case)
     detail = "\n".join(filter(None, [
         f"用例：{case.get('case')}",
         f"结果：{case.get('status')}",

@@ -153,7 +153,6 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
         metafunc.parametrize("defect_id", ids or ["<无基线>"], ids=ids or ["<无基线>"])
 
     if "issue_id" in metafunc.fixturenames:
-        print("HOOK", metafunc.function.__name__, file=__import__("sys").stderr)
         ids = [i["id"] for i in settings.known_contract_issues]
         metafunc.parametrize("issue_id", ids or ["<无基线>"], ids=ids or ["<无基线>"])
 
@@ -163,9 +162,7 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
         except Exception as exc:  # 环境问题不该让整个收集阶段崩掉
             metafunc.parametrize("host_case", [f"<主机测试收集失败：{exc}>"])
             return
-        cases = report.cases
-        metafunc.parametrize(
-            "host_case",
-            cases or ["<无主机用例>"],
-            ids=[str(c.get("case")) for c in cases] or ["<无主机用例>"],
-        )
+        # 只把「用例名」当参数：Allure 的标题与参数面板都直接用这个名字，
+        # 不要把整个结果字典塞进去（否则报告里会显示一大坨 JSON）。
+        names = [str(c.get("case") or "<未命名>") for c in report.cases] or ["<无主机用例>"]
+        metafunc.parametrize("host_case", names, ids=names)
