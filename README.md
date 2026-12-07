@@ -51,9 +51,17 @@ dtof_fw_ci/
 │   ├── test_contract.py    #   契约一致性
 │   ├── test_host.py        #   把 35 个 C 用例翻译成 pytest 用例
 │   └── test_selfcheck.py   #   自检：配置、解析器、快照清单
-├── tools/snapshot_fixtures.py  # 从真实仓库抽取固件快照（含 sha256 清单）
+├── tools/
+│   ├── snapshot_fixtures.py    # 从真实仓库抽取固件快照（含 sha256 清单）
+│   ├── ci_status.py            # 汇总单次门禁结果 → build/ci-status.json
+│   ├── build_pages.py          # 生成 Pages 站点：首页 + 趋势页 + 归档报告
+│   └── open_baseline_issues.py # 把基线缺陷批量开成 GitHub Issue（默认演练）
 ├── fixtures/snapshot/      # 固件快照（CI 用，不需要访问私有仓库）
-└── .github/workflows/ci.yml
+└── .github/
+    ├── workflows/
+    │   ├── ci.yml                 # 静态 → 测试/报告 → 站点发布 → PR 评论
+    │   └── open-defect-issues.yml # 手动触发：基线缺陷批量开单
+    └── ISSUE_TEMPLATE/defect.yml  # 缺陷单模板（四条验收标准）
 ```
 
 ## 快速开始
@@ -208,23 +216,69 @@ data URI、改标题、改品牌文字、加主色、换成 favicon。注入是�
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml` 三个 job：
+`.github/workflows/ci.yml` 五个 job：
 
 ```
-static（静态检查）──┬── gate（测试 + Allure 报告 + 发布 Pages）
+static（静态检查）──┬── gate（测试 + Allure 报告）
+                    │        ├── publish（gh-pages：首页 + 趋势页 + 归档报告）
+                    │        └── comment（PR 上贴门禁摘要）
                     └── windows（Windows 下的静态 + 契约，跳过需要 gcc 的主机用例）
 ```
 
-`gate` 依赖 `static`，所以「先静态、后测试」在流水线层面就是硬顺序；`static` 失败时测试根本不会启动。
+* `gate` 依赖 `static`，所以「先静态、后测试」在流水线层面就是硬顺序；`static` 失败时测试根本不会启动。
+* `publish` 和 `comment` 都是 `if: always()`：门禁红了也要把失败记录发布出去、把摘要贴到 PR 上。
+  `publish` 只会回探线上报告是否 200，不回探就退出 0；但 12 次仍拿不到 200 会打 `::warning::`。
 
 产物：
 
 * Artifact `allure-report`：可直接下载打开的完整报告；
-* Artifact `gate-static.json`：机器可读的静态结果（谁在什么位置犯了什么错）；
-* 主分支 push 时自动发布到 GitHub Pages：`https://<owner>.github.io/<repo>/reports/<run_number>/`。
+* Artifact `gate-static.json` / `gate-summary.md` / `ci-status.json`：机器可读的静态结果、摘要、状态台账；
+* `gh-pages` 分支上的站点：`https://<owner>.github.io/<repo>/`（首页 + 趋势页 + 每次构建的归档报告）。
 
 只想跑部分测试时：`python -m fwci.cli gate --pytest-args "-m 'not host'"`（也可以写成
 `python -m fwci.cli gate -- -m "not host"`，`--` 后面的参数原样交给 pytest）。
+
+## 站点：首页、趋势页、归档报告
+
+`tools/build_pages.py` 把「本次报告」和 `gh-pages` 上已有的历史拼接成静态站点，纯 HTML + 内联 SVG，
+不依赖 JS 库，也不需要连数据库：
+
+* **首页** 显示最新一次的门禁结论、静态问题数、用例通过率，以及最近 40 次构建的明细表；
+* **趋势页** 用堆叠柱状图（通过 / 失败 / 跳过）+ 通过率折线展示跨 run 走势，一眼能看出「哪次开始变差」；
+* **归档** 每次构建的报告原样拷到 `reports/<run>/`，历史构建永远点得开，不会被「只保留最新」覆盖掉；
+* 静态检查就失败、没走到测试的构建，也会留一行「静态未通过」——**失败的记录比成功的记录更值得看**。
+
+本地预览站点：
+
+```bash
+python tools/build_pages.py --run 42 --sha $(git rev-parse --short HEAD) \
+  --report build/allure-report --out build/pages-site
+python -m http.server 8000 -d build/pages-site
+```
+
+## PR 评论：把门禁摘要贴进代码评审
+
+`.github/workflows/ci.yml` 的 `comment` job 在 PR 上留言，内容是一张三行表（静态 / 用例 / 结论）、
+报告与日志链接，以及折叠的「未登记问题」列表（最多 15 条）。同一个 PR 反复推送时**更新同一条评论**
+而不是刷屏（靠隐藏标记 `<!-- fwci-gate-comment -->` 定位旧评论）。
+
+只对**同仓库分支**生效（`head.repo.full_name == github.repository`）：fork 来的 PR 拿不到写权限，
+硬贴会直接失败，不如跳过。
+
+## 缺陷单：基线不该只躺在 YAML 里
+
+`config/gate.yaml` 的 `defects` 是「已知缺陷基线」——它让 CI 立刻变绿，但也容易变成没人认领的技术债。
+`tools/open_baseline_issues.py` 把每条基线开成一张 Issue：
+
+* 默认**演练**：只生成 `build/defect-issues.md` 供你审阅，不调用 API；
+* `--apply` 才真正建单，按 `[基线缺陷] <编号> · <标题>` 查重，重复触发不会刷出第二张；
+* 正文含规则、`文件:行号`、问题描述、建议改法，以及**四条验收标准**（CI 全绿 / 该条命中数为 0 / 从
+  `gate.yaml` 删除基线 / 提交里带上编号）；
+* 修好一条就删 `gate.yaml` 里的对应条目——`xfail(strict=True)` 会立刻提示你删，CI 也会跑
+  `test_baseline_entry_is_still_live` 提醒。
+
+触发方式：仓库 **Actions → 基线缺陷开单 → Run workflow**（`apply` 勾上才建单；`only` 可只处理指定编号）。
+鉴权用内置 `GITHUB_TOKEN`（需要 `issues: write`），不需要额外 PAT。
 
 ## 接入真实固件仓库
 
@@ -261,4 +315,8 @@ python tools/snapshot_fixtures.py --boot-dir <Boot> --app-dir <App>
   设计上宁可有少量漏报，也不要大量误报——误报多了就没人看报告了。
 * 主机单元测试只覆盖**与硬件解耦**的模块（CRC、寿命计数、日志环形缓冲）。外设驱动需要上板验证。
 * `cppcheck` 是可选增强，没装就跳过（CI 上不装，保证零依赖可复现）。
-* 报告里的「趋势图」需要 `build/allure-history` 存在；第一次跑只有单点。
+* 报告里的「趋势图」需要 `build/allure-history` 存在；第一次跑只有单点。跨 run 的走势看站点趋势页更直观。
+* 站点趋势页的历史来自 `gh-pages` 分支。如果 `gh-pages` 被清空，趋势会从下一次构建重新开始（报告归档也一起没）。
+* PR 摘要评论只在同仓库分支的 PR 上出现；fork PR 静默跳过。
+* 本机 Windows 沙箱里 `pytest` 自带的 `tmp_path` 不可用（系统临时目录被拒 `scandir`），
+  用例统一用 `conftest.py` 的 `workdir` 夹具（在 `build/tmp/` 下建目录），CI 上两种都正常。

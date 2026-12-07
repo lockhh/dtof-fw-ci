@@ -7,9 +7,11 @@ on:
   pull_request:
   workflow_dispatch:
 
-# 发布报告到 gh-pages 需要写权限；只读仓库可把 publish 那一步删掉
+# 发布报告到 gh-pages 需要 contents:write；PR 评论需要 pull-requests:write
 permissions:
   contents: write
+  pull-requests: write
+  issues: write
 
 env:
   PYTHON_VERSION: "3.11"
@@ -93,6 +95,20 @@ jobs:
       - name: 执行门禁（测试 + 生成中文报告）
         run: python -m fwci.cli gate
 
+      # 无论成败都写一份机器可读的结论：趋势页、PR 评论都用它
+      - name: 汇总本次门禁结果
+        if: always()
+        env:
+          GATE_RESULT: ${{ job.status }}
+        run: |
+          python tools/ci_status.py \
+            --run "${{ github.run_number }}" \
+            --sha "${{ github.sha }}" \
+            --branch "${{ github.ref_name }}" \
+            --event "${{ github.event_name }}" \
+            --gate-result "$GATE_RESULT" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       - name: 上传 Allure 报告
         if: always()
         uses: actions/upload-artifact@v4
@@ -106,35 +122,212 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gate-summary
-          path: build/gate-static.json
+          path: |
+            build/gate-static.json
+            build/gate-summary.md
           if-no-files-found: ignore
 
-      # 主分支上把报告发到 GitHub Pages：https://<owner>.github.io/<repo>/
-      # 根目录放一个跳转页，永远指向最近一次的报告，省得每次去记 run 号。
-      - name: 准备 Pages 站点（根跳转页 + 本次报告）
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        env:
-          RUN: ${{ github.run_number }}
-        run: |
-          mkdir -p "public/reports/$RUN"
-          cp -r build/allure-report/. "public/reports/$RUN/"
-          printf '%s\n' \
-            '<!doctype html>' \
-            '<html lang="zh-CN"><head><meta charset="utf-8">' \
-            '<title>TM-SA100 固件质量门禁报告</title>' \
-            "<meta http-equiv=\"refresh\" content=\"0; url=./reports/$RUN/\">" \
-            '<style>body{font-family:system-ui;background:#0b1b33;color:#e6f1ff;display:grid;place-items:center;height:100vh;margin:0}a{color:#22d3ee}</style>' \
-            '</head><body>' \
-            "<p>正在打开第 $RUN 次构建的报告… <a href=\"./reports/$RUN/\">点这里</a></p>" \
-            '</body></html>' > public/index.html
+      - name: 上传本次构建状态
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-status
+          path: build/ci-status.json
+          if-no-files-found: ignore
 
-      - name: 发布报告到 GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+  # ---------------------------------------------------------------------------
+  # 发布到 GitHub Pages：首页（最近构建）+ 趋势页 + 本次报告。
+  # 用单独的 job：它需要在 gh-pages 分支的历史里读旧报告，才能画出跨 run 的趋势。
+  # ---------------------------------------------------------------------------
+  publish:
+    name: 发布报告与趋势
+    needs: [gate]
+    if: >-
+      always() && needs.gate.result != 'cancelled'
+      && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: 下载报告
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: allure-report
+          path: build/allure-report
+
+      - name: 下载门禁结果
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gate-summary
+          path: build
+
+      - name: 下载构建状态
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-status
+          path: build
+
+      # 历史报告都在 gh-pages 分支上，检出它的工作树才能读旧 summary.json
+      - name: 取出历史报告（gh-pages 工作树）
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 origin gh-pages
+            git worktree add --detach pages-work FETCH_HEAD
+            echo "历史报告：$(find pages-work/reports -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l) 次构建"
+          else
+            echo "首次发布，还没有 gh-pages 分支"
+          fi
+
+      - name: 生成站点（首页 + 趋势 + 本次报告）
+        run: |
+          python tools/build_pages.py \
+            --run "${{ github.run_number }}" \
+            --sha "${{ github.sha }}" \
+            --pages pages-work \
+            --report build/allure-report \
+            --status build/ci-status.json \
+            --out public
+          echo "--- 本次发布内容 ---"
+          find public -maxdepth 3 -type d | sort | head -20
+
+      - name: 发布到 GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           keep_files: true
+
+      # 部署是异步的，这里回探几次，失败要显式报出来（而不是静默成功）
+      - name: 回探线上报告
+        run: |
+          SITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          URL="$SITE/reports/${{ github.run_number }}/"
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL" || true)
+            echo "第 $i 次探测 $URL → $code"
+            if [ "$code" = "200" ]; then
+              echo "报告已上线：$URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::两分钟内没探测到线上报告，Pages 可能还在构建：$URL"
+
+  # ---------------------------------------------------------------------------
+  # PR：把门禁摘要贴成一条评论（同一条会被更新，不会刷屏）
+  # ---------------------------------------------------------------------------
+  comment:
+    name: PR 门禁摘要
+    needs: [static, gate]
+    if: >-
+      always() && github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: 下载静态检查结果
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gate-summary
+          path: build
+
+      - name: 下载构建状态
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-status
+          path: build
+
+      - name: 生成并发布摘要评论
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- fwci-gate-comment -->';
+            const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
+
+            const gate = read('build/gate-static.json');
+            const status = read('build/ci-status.json');
+            const tests = (status && status.tests) || null;
+            const staticInfo = (gate && gate.static) || gate || null;
+
+            const icon = (ok) => (ok ? '✅' : '❌');
+            const staticOk = staticInfo ? staticInfo.ok !== false && staticInfo.errors === 0 : null;
+            const testsFailed = tests ? (tests.failed || 0) > 0 : null;
+            const overall = (staticOk !== false) && (testsFailed !== true);
+
+            const lines = [];
+            lines.push(marker);
+            lines.push(`## ${icon(overall)} TM-SA100 固件质量门禁 · 第 ${{ github.run_number }} 次构建`);
+            lines.push('');
+            lines.push('| 检查项 | 结果 |');
+            lines.push('| --- | --- |');
+            if (staticInfo) {
+              lines.push(`| 静态检查 | ${icon(staticOk)} 共 ${staticInfo.total} 条（error ${staticInfo.errors} / warning ${staticInfo.warnings}，基线折抵 ${staticInfo.baselined}） |`);
+            } else {
+              lines.push('| 静态检查 | ⚠️ 未生成结果 |');
+            }
+            if (tests) {
+              const rate = typeof tests.pass_rate === 'number' ? ` · 通过率 ${(tests.pass_rate * 100).toFixed(1)}%` : '';
+              lines.push(`| 测试用例 | ${icon(!testsFailed)} ${tests.passed}/${tests.total} 通过${rate} |`);
+            } else {
+              lines.push('| 测试用例 | ⚠️ 未执行（静态检查未通过，门禁在此拦截） |');
+            }
+            lines.push(`| 构建结论 | ${overall ? '**通过**' : '**未通过**'} |`);
+            lines.push('');
+            lines.push(`报告与趋势：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/`);
+            lines.push(`本次产物：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts`);
+
+            const unexpected = (gate && Array.isArray(gate.unexpected)) ? gate.unexpected : [];
+            if (unexpected.length) {
+              lines.push('');
+              lines.push('<details><summary>未登记的问题（需要修复或加豁免）</summary>');
+              lines.push('');
+              for (const item of unexpected.slice(0, 15)) {
+                lines.push(`- \`${item.rule}\` ${item.rel}:${item.line} — ${item.message}`);
+              }
+              if (unexpected.length > 15) lines.push(`- …还有 ${unexpected.length - 15} 条，见报告`);
+              lines.push('');
+              lines.push('</details>');
+            }
+
+            const body = lines.join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const mine = comments.find((c) => c.body && c.body.includes(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: mine.id,
+                body,
+              });
+              core.info(`已更新评论 #${mine.id}`);
+            } else {
+              const created = await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+              core.info(`已创建评论 #${created.data.id}`);
+            }
 
   # ---------------------------------------------------------------------------
   # 顺带验证 Windows 下的静态/契约部分（主机单元测试在没有 gcc 时自动跳过）

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 最新质量门禁报告（中文）
+    url: https://lockhh.github.io/dtof-fw-ci/
+    about: 静态检查、用例结果、历史趋势都在这里
+  - name: CI 构建日志与产物
+    url: https://github.com/lockhh/dtof-fw-ci/actions
+    about: 每次构建的完整日志、Allure 报告压缩包
+  - name: 门禁怎么在本地跑
+    url: https://github.com/lockhh/dtof-fw-ci#快速开始
+    about: README 的「快速开始」一节

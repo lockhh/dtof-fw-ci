@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
+import uuid
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -20,6 +22,21 @@ from fwci.firmware import Firmware
 from fwci.hostrun import HostReport, run_host_tests
 
 ROOT = Path(__file__).resolve().parents[1]
+
+@pytest.fixture()
+def workdir() -> Iterator[Path]:
+    """工作区内的临时目录。
+
+    不用 pytest 自带的 tmp_path：本机沙箱会对系统临时目录下的
+    pytest-of-* 目录拒绝 scandir，夹具在 teardown 时直接抛 PermissionError。
+    """
+    base = ROOT / "build" / "tmp" / uuid.uuid4().hex
+    base.mkdir(parents=True, exist_ok=True)
+    try:
+        yield base
+    finally:
+        shutil.rmtree(base, ignore_errors=True)
+
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

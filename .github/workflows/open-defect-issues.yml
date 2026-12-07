@@ -1,0 +1,63 @@
+name: 批量开缺陷单
+
+# 手动触发。默认只演练（把 8 份 issue 内容生成成 artifact 供审阅），
+# 勾选 apply 才真的往仓库里建单；按缺陷编号查重，重复跑不会刷屏。
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "真的建单（不勾选只演练）"
+        type: boolean
+        default: false
+      only:
+        description: "只处理指定编号，逗号分隔（留空=全部）"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open-issues:
+    name: 按基线清单开单
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml
+
+      - name: 生成/创建缺陷单
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLY: ${{ inputs.apply }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          ARGS="--repo $GITHUB_REPOSITORY"
+          if [ "$APPLY" = "true" ]; then
+            ARGS="$ARGS --apply"
+          fi
+          if [ -n "$ONLY" ]; then
+            IFS=',' read -ra IDS <<< "$ONLY"
+            for id in "${IDS[@]}"; do
+              ARGS="$ARGS --only $(echo "$id" | xargs)"
+            done
+          fi
+          python tools/open_baseline_issues.py $ARGS
+
+      - name: 上传缺陷单预览
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: defect-issues-preview
+          path: build/defect-issues.md
+          if-no-files-found: ignore
