@@ -355,4 +355,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: 静态 + 契约测试（跳过需要 gcc 的主机用例）
-        run: python -m pytest -m "not host" -q
+        run: python -m pytest -m "not host and not hil" -q

@@ -1,0 +1,10 @@
+# 台架配置：driver=fake 表示没有硬件、用仿真设备演练。
+# 接真机时把 driver 改成 real，并补上 psu/i2c 的连接参数。
+bench:
+  name: 仿真台架
+  driver: fake
+  psu_voltage: 12.0
+  psu_current_limit_a: 0.2
+  i2c_addr7: 0x3C
+  boot_wait_s: 0.2
+  reset_settle_s: 0.05

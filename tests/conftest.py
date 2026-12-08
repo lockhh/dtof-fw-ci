@@ -45,6 +45,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
                     help="Boot 实仓目录（覆盖环境变量与 gate.yaml）")
     group.addoption("--fw-app-dir", default=None, metavar="DIR",
                     help="App 实仓目录（覆盖环境变量与 gate.yaml）")
+    group.addoption("--bench", default=None, metavar="YAML",
+                    help="HIL 台架配置；不给则所有 hil 用例跳过")
 
 
 @pytest.fixture(scope="session")
