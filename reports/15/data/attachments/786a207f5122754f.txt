@@ -1,0 +1,4 @@
+用例：crc32::null_crc_out
+结果：pass
+位置：host/cases/test_crc32.c:0
+信息：

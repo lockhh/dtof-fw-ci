@@ -1,0 +1,1 @@
+WARNING ota-flag-never-set       boot/24CXX/cdb_data_handle.c:243         「升级完成置 OTA_OK」的赋值被注释掉了，Boot 到点不会自动跳转
