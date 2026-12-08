@@ -1,0 +1,18 @@
+{
+  "问题总数": 23,
+  "分级统计": {
+    "error": 14,
+    "warning": 3,
+    "info": 6
+  },
+  "已登记缺陷命中": {
+    "BUG-APP-PMIC-BITFIELD-01": 10,
+    "BUG-APP-I2C-ER-01": 1,
+    "BUG-APP-SHADOW-OTP-01": 1,
+    "BUG-APP-WDT-01": 1,
+    "BUG-BOOT-WDT-01": 1,
+    "BUG-BOOT-OTA-FLAG-01": 1,
+    "BUG-APP-CRC-GUARD-01": 1
+  },
+  "未登记问题": 7
+}
