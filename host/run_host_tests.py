@@ -92,6 +92,9 @@ def which_gcc(explicit):
     if explicit:
         candidates.append(explicit)
     if os.name == "nt":
+        # 本机装好的 MSYS2（推荐，gcc 16.x）→ Qt 自带 MinGW（老，4.7.2，仅兜底）
+        candidates.append(r"D:\Tools\msys64\mingw64\bin\gcc.exe")
+        candidates.append(r"C:\msys64\mingw64\bin\gcc.exe")
         candidates.append(r"D:\down\qt\Tools\MinGW\bin\gcc.exe")
     candidates.extend(["gcc", "cc"])
 
@@ -129,6 +132,70 @@ def gcc_version(gcc):
         return first[0] if first else "(unknown)"
     except Exception as exc:  # noqa: BLE001 - 版本探测失败不应中断
         return "(version probe failed: %s)" % exc
+
+
+def _ascii_dir(*parts):
+    """返回一个纯 ASCII 的临时目录路径；都不安全时返回空串。"""
+    cands = [os.path.join(*parts)]
+    if os.name == "nt":
+        cands.append(os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "Temp"))
+    else:
+        cands.extend(["/tmp", "/var/tmp"])
+    for cand in cands:
+        if cand and all(ord(ch) < 128 for ch in cand):
+            return cand
+    return ""
+
+
+def build_env(gcc, out_dir):
+    """
+    为编译器准备子进程环境。两个真机上踩过的坑：
+
+    1) MSYS2 的 cc1.exe / as.exe 依赖 mingw64/bin 下的 DLL。该目录不在 PATH 时，
+       gcc 会**静默失败**：退出码 1、一行输出都没有，极难定位。
+       → 把编译器所在目录前置到子进程 PATH。
+    2) 用户名含中文时 %TEMP% 形如 C:\\Users\\大古\\...，MinGW 的汇编器按 ANSI 代码页
+       解释该路径，报 "can't create ...ccXXXX.o: No such file or directory"。
+       → 把 TMP/TEMP/TMPDIR 指到纯 ASCII 的构建目录。
+    """
+    env = dict(os.environ)
+    gcc_dir = os.path.dirname(os.path.abspath(gcc)) if os.path.dirname(gcc) else ""
+    if gcc_dir and os.path.isdir(gcc_dir):
+        env["PATH"] = gcc_dir + os.pathsep + env.get("PATH", "")
+    tmp = _ascii_dir(out_dir, "tmp")
+    if tmp:
+        os.makedirs(tmp, exist_ok=True)
+        for key in ("TMP", "TEMP", "TMPDIR"):
+            env[key] = tmp
+    return env
+
+
+def probe_compiler(gcc, env, out_dir):
+    """
+    真跑一次最小编译，返回 (ok, detail)。
+
+    为什么值得多花 0.2 秒："编译器不存在" 和 "编译器存在但编不出来" 是两类故障，
+    不探测的话后者会伪装成 35 条用例全部 COMPILE FAILED，白排半小时。
+    """
+    src = os.path.join(out_dir, "_probe.c")
+    exe = os.path.join(out_dir, "_probe.exe" if os.name == "nt" else "_probe")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(src, "w", encoding="ascii") as fh:
+            fh.write("int main(void){return 0;}\n")
+        proc = subprocess.run([gcc, "-std=c99", "-o", exe, src],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              env=env, timeout=60)
+        detail = proc.stdout.decode("utf-8", "replace").strip()
+        if proc.returncode == 0 and os.path.isfile(exe):
+            return True, ""
+        hint = ""
+        if not detail:
+            hint = ("gcc 一行输出都没有就失败：通常是 PATH 缺编译器目录（cc1/as 找不到 DLL），"
+                    "或 TMP 指向含中文的路径")
+        return False, " | ".join(x for x in (detail, hint) if x)
+    except Exception as exc:  # noqa: BLE001 - 探测失败要报清楚，而不是崩栈
+        return False, "probe raised: %s" % exc
 
 
 def scan_cases(case_path):
@@ -224,8 +291,19 @@ def main(argv=None):
     repos = {"boot": os.path.abspath(args.boot_dir),
              "app": os.path.abspath(args.app_dir)}
 
+    env = build_env(gcc, out_dir)
+    probe_ok, probe_detail = probe_compiler(gcc, env, out_dir)
+    if not probe_ok:
+        log("ERROR: 编译器存在，但连最小编译都过不了: %s" % gcc)
+        log("       %s" % probe_detail)
+        log("       排查顺序：")
+        log("         1. PATH 是否包含 %s" % (os.path.dirname(gcc) or gcc))
+        log("         2. TMP/TEMP 是否含非 ASCII 字符（中文用户名会触发）")
+        return 2
+
     log("gcc      : %s" % gcc)
     log("version  : %s" % gcc_version(gcc))
+    log("tmp      : %s" % env.get("TMP", "(inherited)"))
     log("boot-dir : %s" % repos["boot"])
     log("app-dir  : %s" % repos["app"])
     log("out      : %s" % out_dir)
@@ -288,7 +366,7 @@ def main(argv=None):
 
         try:
             proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                  timeout=COMPILE_TIMEOUT)
+                                  env=env, timeout=COMPILE_TIMEOUT)
             compile_out = proc.stdout.decode("utf-8", "replace")
             compile_rc = proc.returncode
         except subprocess.TimeoutExpired:
@@ -310,7 +388,8 @@ def main(argv=None):
         run_rc = 0
         try:
             run_proc = subprocess.run([exe_path], stdout=subprocess.PIPE,
-                                      stderr=subprocess.PIPE, timeout=RUN_TIMEOUT)
+                                      stderr=subprocess.PIPE, env=env,
+                                      timeout=RUN_TIMEOUT)
             run_out = run_proc.stdout.decode("utf-8", "replace")
             run_err = run_proc.stderr.decode("utf-8", "replace")
             run_rc = run_proc.returncode
