@@ -1,0 +1,4 @@
+用例：life_cnt::crc_corrupt_falls_back_to_defaults
+结果：pass
+位置：host/cases/test_life_cnt.c:0
+信息：
